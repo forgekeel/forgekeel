@@ -50,6 +50,36 @@ Priority    15   Does this advance an active goal?
 
 Full rubric in [`.claude/methodology/KERNEL.md`](./.claude/methodology/KERNEL.md).
 
+### KERNEL in action
+
+A ticket comes in: *"Add password reset email."*
+
+```
+Clarity      15 / 20   "Reset" undefined — link only, or full flow + template?
+Scope        10 / 20   No mention of expiry, rate limits, or email provider
+Context       8 / 15   Doesn't say which auth provider or where templates live
+Risk          5 / 15   Auth flow + email = high risk, not addressed
+Validation    8 / 15   "Make it work" isn't testable
+Priority     12 / 15   Active KPI
+                       ─────
+                       58 / 100   → REJECT — return for clarity, scope, risk, validation
+```
+
+Forgekeel refuses to write code for this until the ticket is rewritten. Compare with the version a senior would actually send:
+
+```
+Clarity      19 / 20   Add `/reset-password` flow: email link with 30-min expiry token
+Scope        18 / 20   This ticket: link email only. Excluded: SMS, recovery codes
+Context      14 / 15   Supabase Auth `resetPasswordForEmail`. Template in /emails/
+Risk         13 / 15   Rate-limit 3/h per email. No token leak in logs. RLS audit
+Validation   13 / 15   Cypress: request reset, click link, set new password, login
+Priority     13 / 15   Unblocks login retention KPI
+                       ─────
+                       90 / 100   → EXECUTE
+```
+
+Same problem, two tickets, two outcomes. KERNEL is the difference between debugging in your editor and debugging in prod.
+
 ## The subagents
 
 Forgekeel ships seven specialized agents. Read-only agents (architect, security-auditor, ui-reviewer) never touch files — their job is to think, not type.
