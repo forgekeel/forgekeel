@@ -1,0 +1,34 @@
+{
+  "name": "forgekeel",
+  "version": "0.1.0",
+  "description": "Disciplined methodology for Claude Code — memory, judgment, execution. A scored quality gate (KERNEL) on every ticket, plan before code, read-only review, and a learnings loop. For teams building production software on Next.js + Supabase.",
+  "keywords": [
+    "claude-code",
+    "claude",
+    "anthropic",
+    "ai",
+    "agents",
+    "methodology",
+    "kernel",
+    "subagents",
+    "nextjs",
+    "supabase",
+    "forgekeel"
+  ],
+  "license": "MIT",
+  "author": "Alex Cano",
+  "homepage": "https://github.com/forgekeel/forgekeel#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/forgekeel/forgekeel.git"
+  },
+  "bugs": {
+    "url": "https://github.com/forgekeel/forgekeel/issues"
+  },
+  "files": [
+    "README.md",
+    "LICENSE",
+    ".claude/**/*.md",
+    "docs/**/*.md"
+  ]
+}
